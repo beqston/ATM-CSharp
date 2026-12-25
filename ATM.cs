@@ -5,22 +5,26 @@ const int LIMIT = 3;
 decimal balance = 500m;
 int PIN = 1234;
 bool runProgram = true;
-
+bool isAuh = true;
 int counterTryEnterPin = 0;
 
 // desicion
 
 while (runProgram)
 {
-    bool isCorrect= EnterPIN(PIN, ref counterTryEnterPin);
-
-    if (!isCorrect)
+    if (isAuh)
     {
-        int count = LIMIT - counterTryEnterPin;
-        PrintPINError(count);
-        break;
+        bool isCorrect= EnterPIN(PIN, ref counterTryEnterPin);
+
+        if (!isCorrect)
+        {
+            int count = LIMIT - counterTryEnterPin;
+            PrintPINError(count);
+            break;
+        }
     }
 
+    isAuh = false;
 
     int code = ChoiceOperation();
 
