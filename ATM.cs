@@ -54,8 +54,6 @@ while (runProgram)
     }
 }
 
-
-
 // initial methotds
 static bool EnterPIN(int PIN, ref int counter)
 {
@@ -161,7 +159,6 @@ static void AddCash(ref decimal balance)
     }
 }
 
-
 static void WithdrawCash(ref decimal balance)
 {
     bool isTryAgain = true;
@@ -182,4 +179,3 @@ static void WithdrawCash(ref decimal balance)
         }
     }
 }
-
