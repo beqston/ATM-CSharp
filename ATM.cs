@@ -1,72 +1,76 @@
 // initial variables
-using System.Reflection.Metadata;
 const int LIMIT = 3;
 
 decimal balance = 500m;
 int PIN = 1234;
 bool runProgram = true;
-bool isAuh = true;
-int counterTryEnterPin = 0;
+bool isAuh = false;
+int counterTryEnterPin = 3;
 
 // desicion
 
 while (runProgram)
 {
-    if (isAuh)
+    if (!isAuh)
     {
         bool isCorrect= EnterPIN(PIN, ref counterTryEnterPin);
 
         if (!isCorrect)
         {
-            int count = LIMIT - counterTryEnterPin;
-            PrintPINError(count);
             break;
         }
+        isAuh = true;
     }
 
-    isAuh = false;
-
-    int code = ChoiceOperation();
-
-    switch (code)
+    if (isAuh)
     {
-        case 0:
-            runProgram = false;
+        int code = ChoiceOperation();
+        bool isValidCode = isValidOperation(code.ToString());
+
+        if (!isValidCode)
+        {
             break;
-        case 1:
-            Console.WriteLine($"შენი ბალანსი შეადგენს: {balance}");
-            break;
-        case 2:
-            AddCash(ref balance);
-            break;
-        case 3:
-            WithdrawCash(ref balance);
-            break;
-         default:
-            PrintOtherError();   
-            break;
+        }
+
+        switch (code)
+        {
+            case 0:
+                runProgram = false;
+                break;
+            case 1:
+                Console.WriteLine($"შენი ბალანსი შეადგენს: {balance}");
+                break;
+            case 2:
+                AddCash(ref balance);
+                break;
+            case 3:
+                WithdrawCash(ref balance);
+                break;
+            default:
+                PrintOtherError();   
+                break;
+        }
+        
     }
-
-
 }
 
 
-WindowOperation();
 
 // initial methotds
 static bool EnterPIN(int PIN, ref int counter)
 {
     bool isCorrect = false;
-    while (counter < LIMIT)
+    while (counter > 0)
     {
         Console.Write("გთხოვთ შეიყვანეთ PIN: ");
         string EnterYourPin = Console.ReadLine();
         bool isValidPIN = int.TryParse(EnterYourPin, out int enteredPIN);
         if (!isValidPIN || enteredPIN != PIN)
         {
-            counter++;
-            if (counter >= 3)
+            counter--;
+            if (counter == 0)
             {
+                PrintPINError(counter);
                 break;
             }
         }
@@ -75,6 +79,10 @@ static bool EnterPIN(int PIN, ref int counter)
         {
             isCorrect = true;
             break;
+        }
+        else
+        {
+            PrintPINError(counter);
         }
     }
     return isCorrect;
@@ -87,19 +95,22 @@ static void PrintPINError(int count)
 
 static int ChoiceOperation()
 {
-  WindowOperation();
-  string inputText = InputValue();
-  bool isValidText = int.TryParse(inputText, out int parsedInput);
+    string inputText = InputValue();
+    bool isValidText = int.TryParse(inputText, out int parsedInput);
+
     if (!isValidText)
     {
         Console.WriteLine("ასეთი მოქმედება არ არის");
+        return 0;
     }
+    // WindowOperation();
     return parsedInput;
 }
 
 static string InputValue()
 {
-    Console.Write("გთხოვთ შეიყვანეთ საჭირო ოპერაციის კოდი: ");
+    Console.WriteLine("გთხოვთ შეიყვანეთ საჭირო ოპერაციის კოდი: ");
+    WindowOperation();
     string input = Console.ReadLine();
     return input;
 }
@@ -159,7 +170,7 @@ static void WithdrawCash(ref decimal balance)
         string input = Console.ReadLine();
         bool isValid = int.TryParse(input, out int cash);
 
-        if(!isValid || cash > balance || cash % 10 != 0)
+        if(!isValid || cash > balance || cash % 10 != 0 || cash <=0)
         {
             Console.WriteLine("გთხოვთ შეიყვანეთ ვალიდური თანხა!");
         }
